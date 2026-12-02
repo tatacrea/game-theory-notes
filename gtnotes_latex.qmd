@@ -721,6 +721,7 @@ I assume that $M (R,S) = \emptyset$. This assumption is defined as $$\not \exist
 Given $P$ inheres completeness and transitivity, $$\exists x_i : x_1 P x' \text{ } \forall x' \neq x_i \wedge x_1 \not{R} x_i \rightarrow \exists x_i : x_1 R x' \text{ } \forall x' \neq x_i \wedge x_1 \not{R} x_i$$ This can only be true if $x_1 \not{R} x_n$, which makes $R$ cyclic.
 
 # Lecture 13
+We revisit a key theme of this course and game theoretic models writ large: risk^[in common parlance, we would call this 'uncertainty', but here uncertainty means something else]. Rather than possessing a deterministic understanding of how their actions map to outcomes and payoffs, actors understand this in (theoretical) probabilistic terms. We treat these probabilities as subjective; that is, the actors work out these probabilities based on their beliefs. Because the beliefs are subjective (and therefore actor-dependent), a (probabilistic) game technically 'only exists in the actors' heads'. However, they aren't entirely black boxes because we can model Bayesian updating 'from the outside looking in'. As well, note that e.g., game-tree representations of dynamic games in fact capture all the pieces of knowledge the players are (not) privy to.
 
 ## The von Neumann-Morgenstern theorem and its axioms
 There are three 'building blocks' of the theorem, the (combined) elements to which the theorem applies. First, we need a set of outcomes, $X = {x_1, ..., x_n}$^[Note that the slides use $j$ instead of $i$ and $J$ instead of $n$], which *lead to* all the possible payoffs in the game. Note that the outcomes are *not* the payoffs themselves, although in any case there should be a one-to-one correspondence between the two.
@@ -741,7 +742,25 @@ The preference relation should be a weak preference, and therefore fulfil the cr
 - Completeness, $\forall x, y \in X : x \neq y, xRy \vee yRx$
 
 ### Axiom 2: Reducibility
-$\forall \alpha \in [0, 1], \forall p \in P, p I [\alpha p + (1 - \alpha) p]$ i.e., $p \sim \alpha p + (1 - \alpha p)$
+The preference relation inheres decision indifference between some lottery $p$ *for sure* and a combination of $p$ with some probability $\alpha$, on the one hand, and the same probability $p$ with probability $1 - \alpha$.
+$$\forall \alpha \in [0, 1], \forall p \in P, p I [\alpha p + (1 - \alpha) p]$$ i.e., $$p \sim \alpha p + (1 - \alpha p)$$
+
+### Axiom 3: Continuity
+The set of probabilities for which one lottery is preferred to another forms a fully closed set.
+
+Suppose one combines lotteries $p$ and $r$ such that it's weakly preferred to $q$. The requirement is that all these possible probability values for which the preference preference is true make up a closed interval ln $\mathbb{R}$. It can be one and only one (onee) interval, so not e.g., two.
+$$\forall p, q, r \in P, (\alpha p + (1 - \alpha) r \succcurlyeq q) \iff (\forall \alpha \ [0, 1] : a_1 \leq \alpha \leq a_2, [a_1, a_2] \in \mathbb{R})$$ The opposite also applies, i.e., $$\forall p, q, r \in P, (\beta p + (1 - \beta) r \preccurlyeq q )\iff (\forall \beta \ [0, 1] : b_1 \leq \beta \leq b_2, [b_1, b_2] \in \mathbb{R})$$
+It is possible to think up an example, if rather contrived, of violated continuity: let $p$ be 'develop working nuclear fusion', $q$ be 'refine nuclear fission to its maximum capability', and $r$ be 'blow up the earth due to fusion gone wrong'^[The author doesn't earnestly believe that fusion is somehow 'exceptionally dangerous'; this is all for illustration purposes.]. It would certainly be reasonable to say that $pRqRr$, but at the same time... We probably don't want $p$ given any non-zero value of $r$ such that $u(r) = -\infty$. Therefore, the interval $[a_1, a_2] : a_1 \leq \alpha \leq a_2$ for which $q \succcurlyeq \alpha p (1 - \alpha) r$ is $[0, 1)$, which is an open interval.
+
+### Axiom 4: Independence
+A preference between two lotteries must hold when the parent lottery of the two is combined with some third lottery.
+$$\forall p, q, r \in P, \forall \alpha \in (0, 1), pRq \Longleftrightarrow \alpha p + (1 - \alpha) r \succcurlyeq \alpha q + (1 - \alpha) r$$
+Implication: what choice someone makes when presented with two lotteries should be independent of whether they are combined with a third lottery.
+
+## For unto failed independence a (social) scientific revolution was born
+The first three axioms are relatively straightforward, but independence is that problem child whose absence in empirics managed to spawn an entire research agenda spanning multiple disciplines. A simple attempt to illustrate violated independence certainly yields an example not as contrived as is the case for the other three.
+
+### The Allais paradox
 
 # Lecture 14
 
