@@ -720,6 +720,29 @@ I assume that $M (R,S) = \emptyset$. This assumption is defined as $$\not \exist
 
 Given $P$ inheres completeness and transitivity, $$\exists x_i : x_1 P x' \text{ } \forall x' \neq x_i \wedge x_1 \not{R} x_i \rightarrow \exists x_i : x_1 R x' \text{ } \forall x' \neq x_i \wedge x_1 \not{R} x_i$$ This can only be true if $x_1 \not{R} x_n$, which makes $R$ cyclic.
 
+# Lecture 13
+
+## The von Neumann-Morgenstern theorem and its axioms
+There are three 'building blocks' of the theorem, the (combined) elements to which the theorem applies. First, we need a set of outcomes, $X = {x_1, ..., x_n}$^[Note that the slides use $j$ instead of $i$ and $J$ instead of $n$], which *lead to* all the possible payoffs in the game. Note that the outcomes are *not* the payoffs themselves, although in any case there should be a one-to-one correspondence between the two.
+
+Second, we need a set of lotteries $P$, whose members $p \in P$ are *probability distribution functions* which operate on set $X$ (and therefore take the outcomes in it as their input). These lotteries are essentially models of actors' beliefs when faced with a decision under risk.
+
+Lastly, we need a preference relation $R$, which operates on set $P$ (and therefore takes the lotteries in it as its input). This preference relation defines the order of preference between all the possible lotteries under the game.
+
+The 'desired outcome' is $\exists u : X \mapsto \mathbb{R}$, with $x_i \in X$ as its input and some payoff (e.g., monetary) as its output s.t. $$\forall p, q \in P, p \succcurlyeq q \Longleftrightarrow EU(p) \geq EU(q)$$
+
+The prerequisites for this to occur are as follows:
+
+### Axiom 1: Weak preference
+The preference relation should be a weak preference, and therefore fulfil the criteria of
+
+- Reflexivity, $\forall x \in X, xRx$ i.e., $x \succcurlyeq x$
+- Transitivity, $\forall x, y, z \in X, xRyRz \Longleftrightarrow xRz$
+- Completeness, $\forall x, y \in X : x \neq y, xRy \vee yRx$
+
+### Axiom 2: Reducibility
+$\forall \alpha \in [0, 1], \forall p \in P, p I [\alpha p + (1 - \alpha) p]$ i.e., $p \sim \alpha p + (1 - \alpha p)$
+
 # Lecture 14
 
 ## The motivating problem: collective action
