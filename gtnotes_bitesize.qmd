@@ -1,0 +1,18 @@
+---
+title: "Game Theory Bite-sized Notes"
+format: pdf
+editor: source
+---
+
+# Lecture 13
+## VNM axioms
+- The pref rel. is transitive, reflexive, and complete
+- The pref rel. inheres decision indiff. between $p$ for sure and $\alpha p + (1 - \alpha) p$
+- The set of pr for which one lottery is preferred to another forms a fully closed set
+- Some preference over two lotteries must hold when the parent lottery of the two is combined with a third lottery
+
+## Heuristics
+- EQW (equiweight): simple sum of all outcomes
+- EQUI (equiprobable): simple mean of all outcomes
+- MINI (minimax): choice maximising the lowest possible payoff
+- MAXI (maximax): choice maximising the highest possible payoff
